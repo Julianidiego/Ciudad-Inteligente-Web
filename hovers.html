@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Secciones · Ciudad Inteligente</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body class="hover-page">
+    <main class="city-sections" aria-labelledby="sections-title">
+      <div class="sections-header">
+        <div>
+          <p class="eyebrow">Ciudad Inteligente</p>
+          <h1 id="sections-title">Explorar secciones</h1>
+        </div>
+        <a class="back-button" href="./index.html">Volver a la portada</a>
+      </div>
+      <div class="cards-grid">
+        
+        <!-- Hover 1: Tipos de Matrices -->
+        <article class="card-wrap" data-image="./assets/Matriz_Hover.avif" onclick="window.location.href='modulo1.html'">
+          <div class="card">
+            <div class="card-bg"></div>
+            <div class="card-info">
+              <h2>Tipos de Matrices</h2>
+              <p>Clasificación, estructura y dimensiones de los arreglos matriciales.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Hover 2: Suma y Calibración -->
+        <article class="card-wrap" data-image="./assets/Calibracion_Hover.avif" onclick="window.location.href='modulo2.html'">
+          <div class="card">
+            <div class="card-bg"></div>
+            <div class="card-info">
+              <h2>Suma y Calibración</h2>
+              <p>Operaciones algebraicas y ajuste de sensores ambientales.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Hover 3: Imágenes, RGB y SVD (ZOOLÓGICO) -->
+        <article class="card-wrap" data-image="./assets/city_zoo.avif" onclick="window.location.href='modulo3.html'">
+          <div class="card">
+            <div class="card-bg"></div>
+            <div class="card-info">
+              <h2>Zoológico Digital (RGB)</h2>
+              <p>Procesamiento matricial 2D y 3D en imágenes de fauna urbana.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Hover 4: Manejo de Dron -->
+        <article class="card-wrap" data-image="./assets/dron_hover.avif" onclick="window.location.href='modulo4.html'">
+          <div class="card">
+            <div class="card-bg"></div>
+            <div class="card-info">
+              <h2>Navegación de Drones</h2>
+              <p>Control de coordenadas, vectores y navegación autónoma en el espacio aéreo.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Hover 5: Temperatura -->
+        <article class="card-wrap" data-image="./assets/Temperatura_Hover.avif" onclick="window.location.href='modulo5.html'">
+          <div class="card">
+            <div class="card-bg"></div>
+            <div class="card-info">
+              <h2>Sensores y Temperatura</h2>
+              <p>Algoritmos térmicos, promedios iterativos y análisis en memoria.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Hover 6: IA, Visión y PageRank -->
+        <article class="card-wrap" data-image="./assets/IA_Hover.avif" onclick="window.location.href='modulo6.html'">
+          <div class="card">
+            <div class="card-bg"></div>
+            <div class="card-info">
+              <h2>IA y PageRank</h2>
+              <p>Redes neuronales, convolución de visión y matrices estocásticas.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Hover 7: Gamificación Arcade -->
+        <article class="card-wrap" data-image="./assets/Arcade_Hover.avif" onclick="window.location.href='modulo7.html'">
+          <div class="card">
+            <div class="card-bg"></div>
+            <div class="card-info">
+              <h2>Laboratorio Arcade</h2>
+              <p>Resolución práctica y gamificada mediante eliminación de Gauss-Jordan.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Hover 8: Rescate de Base de Datos (Juego Módulo 9) -->
+        <article class="card-wrap" data-image="./assets/basededatos.avif" onclick="window.location.href='modulo9.html'">
+          <div class="card">
+            <div class="card-bg"></div>
+            <div class="card-info">
+              <h2>Rescate de Base de Datos</h2>
+              <p>Desafío interactivo: Restaura los servidores centrales mediante álgebra matricial antes del colapso.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </main>
+    <script>
+      // Script para el efecto interactivo 3D de las tarjetas
+      document.querySelectorAll('.card-wrap').forEach(function (cardWrap) {
+        var card = cardWrap.querySelector('.card');
+        var background = cardWrap.querySelector('.card-bg');
+        
+        // Aplica la imagen de fondo dinámicamente desde el atributo data-image
+        background.style.backgroundImage = 'url("' + cardWrap.dataset.image + '")';
+        
+        // Efecto al mover el ratón
+        cardWrap.addEventListener('mousemove', function (event) {
+          var bounds = cardWrap.getBoundingClientRect();
+          var x = (event.clientX - bounds.left) / bounds.width;
+          var y = (event.clientY - bounds.top) / bounds.height;
+          
+          card.style.transform = 'rotateY(' + (x * 18 - 9) + 'deg) rotateX(' + (y * -18 + 9) + 'deg)';
+          background.style.transform = 'translate(' + (x * -24 + 12) + 'px, ' + (y * -24 + 12) + 'px)';
+        });
+        
+        // Restaura la posición original al salir
+        cardWrap.addEventListener('mouseleave', function () {
+          card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+          background.style.transform = 'translate(0, 0)';
+        });
+      });
+    </script>
+  </body>
+</html>

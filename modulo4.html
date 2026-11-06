@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Módulo 4: Navegación de Drones | Smart City TP2</title>
+  <link rel="stylesheet" href="./style_2.css">
+  <style>
+    /* Estilos base consistentes con el sitio */
+    :root {
+      --accent: #38BDF8;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #F8FAFC;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden; /* El canvas ocupará todo el fondo */
+      background-color: #000;
+    }
+
+    /* Navegación superior superpuesta */
+    .top-nav {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 100;
+    }
+    
+    .back-button {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text-main);
+      text-decoration: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .back-button:hover {
+      background: var(--text-main);
+      color: #0f172a;
+    }
+
+    /* Encabezado del Módulo superpuesto */
+    .module-header {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      padding: 15px 25px;
+      border-radius: 12px;
+      text-align: right;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      pointer-events: none; /* Permite hacer clic a través del fondo */
+    }
+
+    .module-header h1 {
+      margin: 0 0 5px 0;
+      font-size: 1.5rem;
+      color: var(--text-main);
+      font-weight: 400;
+    }
+
+    .module-header p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* Ajuste de paneles de telemetría para que no tapen el encabezado */
+    .telemetry-panel--left { margin-top: 50px; }
+    .telemetry-panel--right { margin-top: 50px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación y Encabezado del Sitio -->
+  <div class="top-nav">
+    <a href="hovers.html" class="back-button">← Volver al mapa de la ciudad</a>
+  </div>
+
+  <header class="module-header">
+    <h1>Módulo 4: Drones</h1>
+    <p>TELEMETRÍA Y TRANSFORMACIONES 2D</p>
+  </header>
+
+  <!-- Paneles de Telemetría (Del código original) -->
+  <aside class="telemetry-panel telemetry-panel--left" aria-labelledby="vector-title">
+    <p class="telemetry-kicker">Telemetría del cursor</p>
+    <h2 id="vector-title">Vector de movimiento</h2>
+    <p class="telemetry-description">Magnitudes calculadas en coordenadas de pantalla.</p>
+    <dl class="telemetry-data">
+      <div><dt>Posición <span class="math">p</span></dt><dd id="vector-position">(0.00, 0.00) px</dd></div>
+      <div><dt>Desplazamiento <span class="math">Δp</span></dt><dd id="vector-displacement">(0.00, 0.00) px</dd></div>
+      <div><dt>Velocidad <span class="math">v</span></dt><dd id="vector-velocity">(0.00, 0.00) px/s</dd></div>
+      <div><dt>Norma <span class="math">‖v‖₂</span></dt><dd id="vector-magnitude">0.00 px/s</dd></div>
+      <div><dt>Dirección <span class="math">v̂</span></dt><dd id="vector-direction">(0.000, 0.000)</dd></div>
+    </dl>
+  </aside>
+
+  <aside class="telemetry-panel telemetry-panel--right" aria-labelledby="matrix-title">
+    <p class="telemetry-kicker">Modelo geométrico</p>
+    <h2 id="matrix-title">Matriz de transformación</h2>
+    <p class="telemetry-description">Matriz homogénea 2D: la diagonal mantiene la escala y la última columna contiene la traslación.</p>
+    <div class="matrix" aria-label="Matriz homogénea 2D de posición">
+      <span>[</span>
+      <code id="matrix-values">1.000&nbsp;&nbsp;0.000&nbsp;&nbsp;0.00<br>0.000&nbsp;&nbsp;1.000&nbsp;&nbsp;0.00<br>0.000&nbsp;&nbsp;0.000&nbsp;&nbsp;1.00</code>
+      <span>]</span>
+    </div>
+    <p class="matrix-note"><span class="math">T(p)</span> = traslación <span id="matrix-translation">(0.00, 0.00)</span> px · det(<span class="math">A</span>) = <span id="matrix-determinant">1.000</span></p>
+  </aside>
+
+  <!-- Cursor del Dron -->
+  <div id="drone" class="drone" aria-hidden="true">
+    <svg viewBox="0 0 96 64" role="presentation">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M48 30 30 20 18 28l10 8 20-6 20 6 10-8-12-8-18 10Z" fill="currentColor" opacity=".16"/>
+        <path d="m48 30-20 6m20-6 20 6M30 20l-8-7m44 7 8-7M28 36l-4 12m44-12 4 12"/>
+        <path d="M35 42h26l-5 12H40l-5-12Z" fill="currentColor" opacity=".26"/>
+        <path d="M40 54h16M18 13h8m44 0h8M20 49h8m40 0h8"/>
+        <circle cx="48" cy="33" r="3" fill="currentColor"/>
+      </g>
+    </svg>
+  </div>
+
+  <script src="./script_2.js"></script>
+
+</body>
+</html>

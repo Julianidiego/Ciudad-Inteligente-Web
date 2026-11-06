@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 6: IA, Visión y PageRank | Smart City TP2</title>
+  <style>
+    :root {
+      --accent: #38BDF8;
+      --accent-hover: #0284c7;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --success: #10B981;
+      --danger: #EF4444;
+      --warning: #F59E0B;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
+                  url('./assets/ciudad2.avif') center/cover fixed;
+      color: var(--text-main);
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { width: 100%; max-width: 1200px; }
+
+    /* Navegación superior */
+    .top-nav { margin-bottom: 20px; width: 100%; }
+    .back-button {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text-main);
+      text-decoration: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .back-button:hover { background: var(--text-main); color: #0f172a; }
+
+    /* Encabezado */
+    header {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      padding: 25px 35px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    header h1 { margin: 0 0 8px 0; font-size: 2rem; color: var(--text-main); font-weight: 400; }
+    header p { margin: 0; font-size: 1rem; color: var(--accent); letter-spacing: 0.05em; }
+
+    /* Pestañas de Sub-Módulos */
+    .selector-bar { display: flex; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+    .btn-tab {
+      flex: 1; min-width: 200px; background: var(--card-bg); border: 1px solid var(--card-border);
+      padding: 14px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--text-muted);
+      font-size: 0.95rem; text-align: center; backdrop-filter: blur(10px); transition: all 0.2s;
+    }
+    .btn-tab:hover { background: rgba(255,255,255,0.1); color: var(--text-main); }
+    .btn-tab.active { background: rgba(56, 189, 248, 0.15); color: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px rgba(56, 189, 248, 0.2); }
+
+    .tab-content { display: none; }
+    .tab-content.active-tab { display: block; }
+
+    .grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+    @media (max-width: 950px) { .grid-layout { grid-template-columns: 1fr; } }
+
+    /* Tarjetas Glassmorphism */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      margin-bottom: 25px;
+    }
+    .card h2 {
+      margin-top: 0; font-size: 1.25rem; color: var(--text-main);
+      border-bottom: 1px solid var(--card-border); padding-bottom: 12px; margin-bottom: 20px;
+      font-weight: 500; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Sliders de Entrada */
+    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.88rem; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 8px 12px; border-radius: 6px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .slider-val { font-weight: bold; color: var(--accent); min-width: 24px; text-align: right; }
+
+    /* Estructura Matricial Flex */
+    .matrix-flex { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+    .matrix-box { text-align: center; }
+    .matrix-box h4 { margin: 0 0 8px 0; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+    .matrix-wrapper { position: relative; display: inline-block; padding: 0 8px; }
+    .matrix-wrapper::before, .matrix-wrapper::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 2.5px solid var(--accent); }
+    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 5px 0 0 5px; }
+    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0 5px 5px 0; }
+    .matrix-grid { display: grid; gap: 5px; justify-content: center; }
+
+    .cell {
+      width: 44px; height: 38px; background: rgba(255,255,255,0.05); border: 1px solid var(--card-border);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 0.82rem; color: var(--text-main); transition: all 0.2s;
+    }
+    .cell-act { background: rgba(16, 185, 129, 0.25) !important; border-color: var(--success) !important; color: #6EE7B7 !important; font-weight: bold; box-shadow: 0 0 10px rgba(16, 185, 129, 0.3); }
+    .cell-inh { background: rgba(239, 68, 68, 0.15) !important; border-color: rgba(239, 68, 68, 0.4) !important; color: #FCA5A5 !important; }
+
+    /* Visualización Canvas */
+    .canvas-container { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin: 15px 0; }
+    canvas { border: 1px solid var(--card-border); border-radius: 8px; background: #000; cursor: crosshair; }
+
+    /* PageRank Nodos */
+    .pagerank-nodes { display: flex; justify-content: space-around; margin: 30px 0; align-items: center; min-height: 120px; }
+    .node-box {
+      width: 80px; height: 80px; border-radius: 50%; background: rgba(2, 132, 199, 0.3); border: 2px solid var(--accent);
+      color: white; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 0.85rem; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+    }
+    .node-box.highlight { background: rgba(16, 185, 129, 0.4); border-color: var(--success); box-shadow: 0 0 25px rgba(16, 185, 129, 0.6); }
+
+    .info-box { background: rgba(0, 0, 0, 0.3); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); }
+    .info-box b { color: var(--text-main); }
+    
+    .btn-action { background: var(--accent); color: #0f172a; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 0.85rem; }
+    .btn-action:hover { filter: brightness(1.1); }
+    .btn-sec { background: rgba(255,255,255,0.1); color: white; border: 1px solid var(--card-border); }
+    .btn-sec:hover { background: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-nav">
+      <a href="hovers.html" class="back-button">← Volver al mapa de la ciudad</a>
+    </div>
+
+    <header>
+      <h1>Módulo 6: IA, Visión por Computadora y PageRank</h1>
+      <p>REDES NEURONALES, FILTROS SOBEL Y MATRICES DE TRANSICIÓN ESTOCÁSTICA — TP2</p>
+    </header>
+
+    <!-- Selector de Sub-Módulos -->
+    <div class="selector-bar">
+      <button class="btn-tab active" onclick="switchApp('nn', this)">1. Redes Neuronales (Capa Densa)</button>
+      <button class="btn-tab" onclick="switchApp('sobel', this)">2. Visión por Computadora (Sobel)</button>
+      <button class="btn-tab" onclick="switchApp('pagerank', this)">3. Algoritmo PageRank (Tráf. Urbano)</button>
+    </div>
+
+    <!-- SUB-MÓDULO 1: REDES NEURONALES -->
+    <div id="app-nn" class="tab-content active-tab">
+      <div class="grid-layout">
+        <div class="card">
+          <h2>1. Simulación de Capa Densa: $Y = \text{ReLU}(W \cdot X + b)$</h2>
+          
+          <div class="slider-row">
+            <span>$x_1$ (Temp. Ambient. °C):</span>
+            <input type="range" id="nnX1" min="0" max="10" value="5" oninput="calcNN()">
+            <span class="slider-val" id="valX1">5</span>
+          </div>
+          <div class="slider-row">
+            <span>$x_2$ (Humedad %/10):</span>
+            <input type="range" id="nnX2" min="0" max="10" value="8" oninput="calcNN()">
+            <span class="slider-val" id="valX2">8</span>
+          </div>
+          <div class="slider-row">
+            <span>$x_3$ (Flujo Vehicular):</span>
+            <input type="range" id="nnX3" min="0" max="10" value="2" oninput="calcNN()">
+            <span class="slider-val" id="valX3">2</span>
+          </div>
+
+          <div class="matrix-flex">
+            <div class="matrix-box"><h4>Pesos W (3×3)</h4><div class="matrix-wrapper"><div id="gridW" class="matrix-grid"></div></div></div>
+            <div style="font-size:1.2rem; font-weight:bold; color:var(--accent);">×</div>
+            <div class="matrix-box"><h4>Entrada X (3×1)</h4><div class="matrix-wrapper"><div id="gridX" class="matrix-grid"></div></div></div>
+            <div style="font-size:1.2rem; font-weight:bold; color:var(--accent);">+</div>
+            <div class="matrix-box"><h4>Sesgo b (3×1)</h4><div class="matrix-wrapper"><div id="gridB" class="matrix-grid"></div></div></div>
+            <div style="font-size:1.2rem; font-weight:bold; color:var(--accent);">➔</div>
+            <div class="matrix-box"><h4>Salida Y (3×1)</h4><div class="matrix-wrapper"><div id="gridY" class="matrix-grid"></div></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Desglose Matemático y Activación</h2>
+          <div class="info-box" id="nnBreakdown">
+            <!-- Inyectado dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-MÓDULO 2: VISIÓN POR COMPUTADORA (SOBEL) -->
+    <div id="app-sobel" class="tab-content">
+      <div class="grid-layout">
+        <div class="card">
+          <h2>Filtros de Convolución 2D</h2>
+          <div style="display:flex; gap:8px; margin-bottom:15px; flex-wrap:wrap;">
+            <button class="btn-action" onclick="applyKernel('sobelH', this)">Sobel Horiz. ($G_x$)</button>
+            <button class="btn-action btn-sec" onclick="applyKernel('sobelV', this)">Sobel Vert. ($G_y$)</button>
+            <button class="btn-action btn-sec" onclick="applyKernel('gradMag', this)">Gradiente Total ($G$)</button>
+          </div>
+          
+          <div class="canvas-container">
+            <div>
+              <div style="text-align:center; font-size:0.75rem; color:var(--text-muted); margin-bottom:4px;">Original (Cámara Urb.)</div>
+              <canvas id="canvasOrig" width="180" height="180"></canvas>
+            </div>
+            <div>
+              <div style="text-align:center; font-size:0.75rem; color:var(--text-muted); margin-bottom:4px;">Filtrada (Bordes)</div>
+              <canvas id="canvasSobel" width="180" height="180"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Matriz Kernel de Convolución 3×3</h2>
+          <div style="text-align:center; margin: 15px 0;">
+            <div class="matrix-wrapper"><div id="gridKernel" class="matrix-grid"></div></div>
+          </div>
+          <div class="info-box" id="sobelExplanation">
+            <b>Convolución Matricial:</b> Desliza el cursor sobre la imagen filtrada para inspeccionar el producto escalar punto a punto entre la submatriz de píxeles y el Kernel Sobel.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-MÓDULO 3: PAGERANK -->
+    <div id="app-pagerank" class="tab-content">
+      <div class="grid-layout">
+        <div class="card">
+          <h2>Importancia de Nodos Urbanos (PageRank)</h2>
+          <div class="pagerank-nodes">
+            <div class="node-box" id="nodeA">Nodo A<br/><span id="valA">25.0%</span></div>
+            <div class="node-box" id="nodeB">Nodo B<br/><span id="valB">25.0%</span></div>
+            <div class="node-box" id="nodeC">Nodo C<br/><span id="valC">25.0%</span></div>
+            <div class="node-box" id="nodeD">Nodo D<br/><span id="valD">25.0%</span></div>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn-action" onclick="stepPageRank()">⏭ Iteración de Potencia</button>
+            <button class="btn-action btn-sec" onclick="runToConvergence()">▶ Convergencia Total</button>
+            <button class="btn-action btn-sec" onclick="resetPageRank()">🔄 Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Matriz Estocástica de Transición P (4×4)</h2>
+          <div style="text-align:center; margin: 15px 0;">
+            <div class="matrix-wrapper"><div id="gridP" class="matrix-grid"></div></div>
+          </div>
+          <div class="info-box" id="prExplanation">
+            <b>Método de las Potencias:</b> Multiplica iterativamente el vector de probabilidad $v^{(k+1)} = P \cdot v^{(k)}$. La suma de cada columna es igual a $1.0$.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // --- REDES NEURONALES ---
+    const W = [[0.8, -0.5, 0.2], [-0.3, 0.9, 0.4], [0.1, 0.6, -0.7]];
+    const bias = [1.0, -0.5, 0.5];
+
+    function renderGrid(containerId, data, cols = 3, activeStates = []) {
+      const container = document.getElementById(containerId);
+      container.style.gridTemplateColumns = `repeat(${cols}, 44px)`;
+      container.innerHTML = '';
+      const is2D = Array.isArray(data[0]);
+
+      let idx = 0;
+      if (is2D) {
+        data.forEach(row => row.forEach(v => addCell(container, v)));
+      } else {
+        data.forEach(v => {
+          const isAct = activeStates[idx];
+          addCell(container, v, isAct);
+          idx++;
+        });
+      }
+    }
+
+    function addCell(c, val, isAct) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      if (isAct === true) cell.classList.add('cell-act');
+      else if (isAct === false) cell.classList.add('cell-inh');
+      cell.textContent = typeof val === 'number' ? val.toFixed(1) : val;
+      c.appendChild(cell);
+    }
+
+    function calcNN() {
+      const x1 = parseFloat(document.getElementById('nnX1').value);
+      const x2 = parseFloat(document.getElementById('nnX2').value);
+      const x3 = parseFloat(document.getElementById('nnX3').value);
+      
+      document.getElementById('valX1').textContent = x1;
+      document.getElementById('valX2').textContent = x2;
+      document.getElementById('valX3').textContent = x3;
+
+      const X = [x1, x2, x3];
+      const Z = [];
+      const Y = [];
+      const activeStates = [];
+
+      for (let i = 0; i < 3; i++) {
+        let sum = 0;
+        for (let j = 0; j < 3; j++) sum += W[i][j] * X[j];
+        Z[i] = sum + bias[i];
+        Y[i] = Math.max(0, Z[i]);
+        activeStates[i] = Y[i] > 0;
+      }
+
+      renderGrid('gridW', W, 3);
+      renderGrid('gridX', X, 1);
+      renderGrid('gridB', bias, 1);
+      renderGrid('gridY', Y, 1, activeStates);
+
+      let html = `<b>Cálculo paso a paso por neurona:</b><br/>`;
+      for(let i=0; i<3; i++) {
+        const stateStr = Y[i] > 0 ? 
+          `<b style="color:var(--success)">ACTIVADA (${Y[i].toFixed(2)})</b>` : 
+          `<b style="color:var(--danger)">INHIBIDA (0.00)</b>`;
+        html += `<div style="margin-top:6px; font-size:0.85rem;">
+          Neurona ${i+1}: z = (${W[i][0]}×${X[0]}) + (${W[i][1]}×${X[1]}) + (${W[i][2]}×${X[2]}) + ${bias[i]} = ${Z[i].toFixed(2)}
+          ➔ ReLU(${Z[i].toFixed(2)}) = ${stateStr}
+        </div>`;
+      }
+      document.getElementById('nnBreakdown').innerHTML = html;
+    }
+
+    // --- SOBEL ---
+    const kernels = {
+      sobelH: [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]],
+      sobelV: [[-1, -2, -1], [0, 0, 0], [1, 2, 1]],
+      gradMag: [[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]]
+    };
+    let currentKernelType = 'sobelH';
+
+    function initCanvasPattern() {
+      const c = document.getElementById('canvasOrig');
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 180, 180);
+      
+      // Dibujar edificio simulado de la ciudad
+      ctx.fillStyle = '#38BDF8'; ctx.fillRect(30, 30, 50, 120);
+      ctx.fillStyle = '#10B981'; ctx.fillRect(100, 60, 60, 90);
+      ctx.fillStyle = '#F59E0B'; ctx.beginPath(); ctx.arc(130, 40, 20, 0, Math.PI * 2); ctx.fill();
+      
+      applyKernel('sobelH', document.querySelector('.btn-action'));
+    }
+
+    function applyKernel(type, btnElement) {
+      currentKernelType = type;
+      if (btnElement) {
+        document.querySelectorAll('#app-sobel .btn-action').forEach(b => {
+          b.classList.remove('btn-action'); b.classList.add('btn-sec');
+        });
+        btnElement.classList.remove('btn-sec'); btnElement.classList.add('btn-action');
+      }
+
+      const k = kernels[type];
+      renderGrid('gridKernel', k, 3);
+
+      const cOrig = document.getElementById('canvasOrig');
+      const ctxOrig = cOrig.getContext('2d');
+      const src = ctxOrig.getImageData(0, 0, 180, 180);
+
+      const cSobel = document.getElementById('canvasSobel');
+      const ctxSobel = cSobel.getContext('2d');
+      const dst = ctxSobel.createImageData(180, 180);
+
+      for (let y = 1; y < 179; y++) {
+        for (let x = 1; x < 179; x++) {
+          let sum = 0;
+          for (let ky = -1; ky <= 1; ky++) {
+            for (let kx = -1; kx <= 1; kx++) {
+              const idx = ((y + ky) * 180 + (x + kx)) * 4;
+              const gray = 0.299 * src.data[idx] + 0.587 * src.data[idx+1] + 0.114 * src.data[idx+2];
+              sum += gray * k[ky + 1][kx + 1];
+            }
+          }
+          const val = Math.min(255, Math.max(0, Math.abs(sum)));
+          const dstIdx = (y * 180 + x) * 4;
+          dst.data[dstIdx] = val; dst.data[dstIdx+1] = val; dst.data[dstIdx+2] = val; dst.data[dstIdx+3] = 255;
+        }
+      }
+      ctxSobel.putImageData(dst, 0, 0);
+    }
+
+    // --- PAGERANK ---
+    const P = [
+      [0.0, 0.5, 0.0, 0.5],
+      [0.33, 0.0, 0.5, 0.0],
+      [0.33, 0.5, 0.0, 0.5],
+      [0.34, 0.0, 0.5, 0.0]
+    ];
+    let vP = [0.25, 0.25, 0.25, 0.25];
+    let stepCount = 0;
+
+    function updatePageRankNodes() {
+      ['A', 'B', 'C', 'D'].forEach((l, idx) => {
+        const percent = (vP[idx] * 100).toFixed(1);
+        document.getElementById(`val${l}`).textContent = `${percent}%`;
+        const node = document.getElementById(`node${l}`);
+        node.style.transform = `scale(${0.75 + vP[idx] * 0.9})`;
+      });
+      renderGrid('gridP', P, 4);
+    }
+
+    function stepPageRank() {
+      const vNext = [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) vNext[i] += P[i][j] * vP[j];
+      }
+      vP = vNext;
+      stepCount++;
+      updatePageRankNodes();
+      
+      document.getElementById('prExplanation').innerHTML = 
+        `<b>Iteración k = ${stepCount}:</b> Vector $v^{(${stepCount})} = [${vP.map(v=>v.toFixed(3)).join(', ')}]^T$.`;
+    }
+
+    function runToConvergence() {
+      for(let k=0; k<15; k++) stepPageRank();
+      document.getElementById('prExplanation').innerHTML += `<br/><b style="color:var(--success)">¡Estado Estacionario Alcanzado! (Autovector Principal λ = 1).</b>`;
+    }
+
+    function resetPageRank() {
+      vP = [0.25, 0.25, 0.25, 0.25];
+      stepCount = 0;
+      updatePageRankNodes();
+      document.getElementById('prExplanation').innerHTML = 
+        `<b>Vector Inicial k = 0:</b> Distribución uniforme $[0.25, 0.25, 0.25, 0.25]^T$.`;
+    }
+
+    // --- PESTAÑAS ---
+    function switchApp(tabId, btnElement) {
+      document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active-tab'));
+      if (btnElement) btnElement.classList.add('active');
+      document.getElementById(`app-${tabId}`).classList.add('active-tab');
+
+      if (tabId === 'sobel') setTimeout(initCanvasPattern, 50);
+      if (tabId === 'pagerank') updatePageRankNodes();
+    }
+
+    window.onload = () => {
+      calcNN();
+    };
+  </script>
+</body>
+</html>

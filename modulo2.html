@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 2: Suma, Resta y Calibración | Smart City TP2</title>
+  <style>
+    :root {
+      --accent: #38BDF8;
+      --accent-hover: #0284c7;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --success: #22C55E;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      /* Fondo de ciudad nocturna con overlay coherente al sitio */
+      background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
+                  url('./assets/ciudad2.avif') center/cover fixed;
+      color: var(--text-main);
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    /* Navegación superior */
+    .top-nav {
+      margin-bottom: 20px;
+      width: 100%;
+    }
+    .back-button {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text-main);
+      text-decoration: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .back-button:hover {
+      background: var(--text-main);
+      color: #0f172a;
+    }
+
+    /* Encabezado */
+    header {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      padding: 25px 35px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 2rem;
+      color: var(--text-main);
+      font-weight: 400;
+    }
+    header p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* Tarjetas Glassmorphism */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      margin-bottom: 25px;
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    /* Barra de selección de operaciones */
+    .selector-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    .btn-op {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .btn-op:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+    .btn-op.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Flexbox de Matrices */
+    .matrix-flex {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 25px 0;
+    }
+    .matrix-box {
+      text-align: center;
+    }
+    .matrix-box h4 {
+      margin: 0 0 10px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    
+    .matrix-wrapper {
+      position: relative;
+      display: inline-block;
+      padding: 0 12px;
+    }
+    .matrix-wrapper::before, .matrix-wrapper::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 8px;
+      border: 3px solid var(--accent);
+    }
+    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 6px 0 0 6px; }
+    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0 6px 6px 0; }
+
+    .matrix-grid {
+      display: grid;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    /* Celdas individuales */
+    .cell {
+      width: 44px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+    
+    .cell-result {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .cell-result:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    /* Celda activa seleccionada para auditoría */
+    .cell-active {
+      background: rgba(234, 179, 8, 0.25) !important;
+      border-color: #EAB308 !important;
+      color: #FEF08A !important;
+      box-shadow: 0 0 10px rgba(234, 179, 8, 0.4);
+    }
+
+    .op-symbol {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--accent);
+      padding: 0 5px;
+    }
+
+    /* Caja de auditoría e información */
+    .info-box {
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 4px solid var(--accent);
+      padding: 15px 20px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    .info-box b {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-nav">
+      <a href="hovers.html" class="back-button">← Volver al mapa de la ciudad</a>
+    </div>
+
+    <header>
+      <h1>Módulo 2: Suma, Resta y Calibración de Sensores</h1>
+      <p>OPERACIONES MATRICIALES TÉRMICAS PARA SMART CITY — TP2</p>
+    </header>
+
+    <div class="card">
+      <h2>1. Seleccionar Operación o Escenario de Calibración</h2>
+      <div class="selector-bar">
+        <button class="btn-op active" onclick="setOperation('suma', this)">1. Suma (A + B)</button>
+        <button class="btn-op" onclick="setOperation('resta', this)">2. Resta (A - B)</button>
+        <button class="btn-op" onclick="setOperation('error_constante', this)">3. Calibración Constante (+2 °C)</button>
+        <button class="btn-op" onclick="setOperation('desviacion_porcentual', this)">4. Ajuste Porcentual (-1%)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Calculadora y Auditoría de Celdas (Matriz 5×4)</h2>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom: 20px;">Haz clic en cualquier celda de la <b>Matriz Resultado R</b> para desplegar la auditoría componente a componente:</p>
+      
+      <div class="matrix-flex">
+        <div class="matrix-box">
+          <h4>Matriz A (Sensor Principal 5×4)</h4>
+          <div class="matrix-wrapper"><div id="gridA" class="matrix-grid"></div></div>
+        </div>
+        
+        <div id="opSymbol" class="op-symbol">+</div>
+        
+        <div class="matrix-box" id="boxB">
+          <h4 id="titleB">Matriz B (Sensor Propuesto 5×4)</h4>
+          <div class="matrix-wrapper"><div id="gridB" class="matrix-grid"></div></div>
+        </div>
+        
+        <div class="op-symbol">=</div>
+        
+        <div class="matrix-box">
+          <h4>Matriz Resultado R</h4>
+          <div class="matrix-wrapper"><div id="gridR" class="matrix-grid"></div></div>
+        </div>
+      </div>
+
+      <div class="info-box" id="stepDetail">
+        Haz clic en una casilla de la Matriz Resultado para desplegar el paso a paso algebraico.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Matriz A oficial de 5x4 (5 sensores, 4 horarios)
+    const matrixA = [
+      [22, 23, 27, 29],
+      [20, 21, 24, 26],
+      [19, 20, 23, 25],
+      [25, 26, 30, 31],
+      [18, 19, 22, 23]
+    ];
+
+    // Matriz B propuesta de 5x4
+    const matrixB = [
+      [2, 3, 2, 4],
+      [1, 2, 3, 2],
+      [2, 1, 2, 3],
+      [3, 2, 4, 2],
+      [1, 1, 2, 2]
+    ];
+
+    let currentOp = 'suma';
+
+    function renderMatrix(containerId, data, isResult = false) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      const cols = data[0].length;
+      container.style.gridTemplateColumns = `repeat(${cols}, 44px)`;
+
+      data.forEach((row, i) => {
+        row.forEach((val, j) => {
+          const cell = document.createElement('div');
+          cell.className = 'cell' + (isResult ? ' cell-result' : '');
+          cell.id = `${containerId}_${i}_${j}`;
+          cell.textContent = typeof val === 'number' ? (Number.isInteger(val) ? val : val.toFixed(2)) : val;
+
+          if (isResult) cell.onclick = () => showCellStep(i, j);
+          container.appendChild(cell);
+        });
+      });
+    }
+
+    function showCellStep(i, j) {
+      document.querySelectorAll('.cell').forEach(c => c.classList.remove('cell-active'));
+      document.getElementById(`gridA_${i}_${j}`)?.classList.add('cell-active');
+      document.getElementById(`gridB_${i}_${j}`)?.classList.add('cell-active');
+      document.getElementById(`gridR_${i}_${j}`)?.classList.add('cell-active');
+
+      const valA = matrixA[i][j];
+      const valB = matrixB[i][j];
+      const detail = document.getElementById('stepDetail');
+
+      if (currentOp === 'suma') {
+        detail.innerHTML = `<b>Paso a paso Celda r<sub>${i+1}${j+1}</sub>:</b> a<sub>${i+1}${j+1}</sub> (${valA}) + b<sub>${i+1}${j+1}</sub> (${valB}) = <b>${valA + valB} °C</b>. Representa la acumulación térmica por factores ambientales externos.`;
+      } else if (currentOp === 'resta') {
+        detail.innerHTML = `<b>Paso a paso Celda r<sub>${i+1}${j+1}</sub>:</b> a<sub>${i+1}${j+1}</sub> (${valA}) - b<sub>${i+1}${j+1}</sub> (${valB}) = <b>${valA - valB} °C</b>. Representa la diferencia neta o compensación de enfriamiento.`;
+      } else if (currentOp === 'error_constante') {
+        detail.innerHTML = `<b>Paso a paso Celda r<sub>${i+1}${j+1}</sub>:</b> a<sub>${i+1}${j+1}</sub> (${valA}) + 2.0 = <b>${valA + 2} °C</b>. Corrección por error sistemático de calibración de +2 °C en los sensores.`;
+      } else if (currentOp === 'desviacion_porcentual') {
+        detail.innerHTML = `<b>Paso a paso Celda r<sub>${i+1}${j+1}</sub>:</b> a<sub>${i+1}${j+1}</sub> (${valA}) × 0.99 = <b>${(valA * 0.99).toFixed(2)} °C</b>. Ajuste por lectura de sensores un 1% por debajo del valor real.`;
+      }
+    }
+
+    function setOperation(op, btnElement) {
+      currentOp = op;
+      document.querySelectorAll('.btn-op').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      let res = [];
+      const sym = document.getElementById('opSymbol');
+
+      if (op === 'suma') {
+        sym.textContent = '+';
+        res = matrixA.map((row, i) => row.map((v, j) => v + matrixB[i][j]));
+        renderMatrix('gridB', matrixB);
+      } else if (op === 'resta') {
+        sym.textContent = '-';
+        res = matrixA.map((row, i) => row.map((v, j) => v - matrixB[i][j]));
+        renderMatrix('gridB', matrixB);
+      } else if (op === 'error_constante') {
+        sym.textContent = '+';
+        const matC = Array(5).fill(0).map(() => Array(4).fill(2));
+        res = matrixA.map(row => row.map(v => v + 2));
+        renderMatrix('gridB', matC);
+      } else if (op === 'desviacion_porcentual') {
+        sym.textContent = '×';
+        const matP = Array(5).fill(0).map(() => Array(4).fill(0.99));
+        res = matrixA.map(row => row.map(v => v * 0.99));
+        renderMatrix('gridB', matP);
+      }
+
+      renderMatrix('gridA', matrixA);
+      renderMatrix('gridR', res, true);
+    }
+
+    window.onload = () => {
+      setOperation('suma', document.querySelector('.btn-op'));
+    };
+  </script>
+</body>
+</html>

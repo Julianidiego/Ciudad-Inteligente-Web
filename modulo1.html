@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 1: Tipos de Matrices | Smart City TP2</title>
+  <style>
+    :root {
+      --accent: #38BDF8;
+      --accent-hover: #0284c7;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      /* Fondo de ciudad nocturna con overlay para mejorar la lectura */
+      background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
+                  url('./assets/ciudad2.avif') center/cover fixed;
+      color: var(--text-main);
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    /* Navegación superior */
+    .top-nav {
+      margin-bottom: 20px;
+      width: 100%;
+    }
+    .back-button {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text-main);
+      text-decoration: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .back-button:hover {
+      background: var(--text-main);
+      color: #0f172a;
+    }
+
+    /* Encabezado */
+    header {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      padding: 25px 35px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 2rem;
+      color: var(--text-main);
+      font-weight: 400;
+    }
+    header p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* Grilla principal */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    @media (max-width: 950px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Tarjetas Glassmorphism */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    /* Contenedor de la Matriz */
+    .matrix-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 30px 0;
+      min-height: 180px;
+    }
+    .matrix-wrapper {
+      position: relative;
+      display: inline-block;
+      padding: 0 15px;
+    }
+    /* Corchetes de la matriz */
+    .matrix-wrapper::before, .matrix-wrapper::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 10px;
+      border: 3px solid var(--accent);
+    }
+    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 8px 0 0 8px; }
+    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0 8px 8px 0; }
+
+    .matrix-grid {
+      display: grid;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    /* Celdas de la matriz */
+    .cell {
+      width: 50px;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-main);
+      transition: all 0.3s ease;
+    }
+    .cell-diag {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+    }
+    .cell-zero {
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Botones de selección */
+    .type-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .btn-type {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .btn-type:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+    .btn-type.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Caja de información */
+    .info-box {
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 4px solid var(--accent);
+      padding: 15px 20px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-nav">
+      <a href="hovers.html" class="back-button">← Volver al mapa de la ciudad</a>
+    </div>
+
+    <header>
+      <h1>Módulo 1: Clasificación de Matrices</h1>
+      <p>ESTRUCTURA, DIMENSIONES Y TIPOLOGÍA DE ARREGLOS — TP2</p>
+    </header>
+
+    <div class="grid-layout">
+      
+      <!-- Panel de Visualización -->
+      <div class="card">
+        <h2>Visualizador Estructural</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom: 20px;">Selecciona una clasificación en el panel derecho para generar la grilla interactiva.</p>
+        
+        <div class="matrix-container">
+          <div class="matrix-wrapper">
+            <div id="matrixGrid" class="matrix-grid"></div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <span class="badge" id="typeBadge">Matriz Identidad</span>
+          <div id="typeDesc">Selecciona un tipo de matriz.</div>
+        </div>
+      </div>
+
+      <!-- Panel de Controles (Corregido) -->
+      <div class="card">
+        <h2>Catálogo de Matrices</h2>
+        <div class="type-buttons">
+          <button class="btn-type active" onclick="loadType('identidad', this)">1. Identidad (I₃)</button>
+          <button class="btn-type" onclick="loadType('cuadrada', this)">2. Cuadrada (3×3)</button>
+          <button class="btn-type" onclick="loadType('rectangular', this)">3. Rectangular (2×4)</button>
+          
+          <!-- CORRECCIÓN LÓGICA: Se invirtieron las claves 'columna' y 'fila' para coincidir con la visualización real -->
+          <button class="btn-type" onclick="loadType('columna', this)">4. Vector Columna (4×1)</button>
+          <button class="btn-type" onclick="loadType('fila', this)">5. Vector Fila (1×4)</button>
+          
+          <button class="btn-type" onclick="loadType('nula', this)">6. Nula (0₃ₓ₃)</button>
+          <button class="btn-type" onclick="loadType('diagonal', this)">7. Diagonal</button>
+          <button class="btn-type" onclick="loadType('escalar', this)">8. Escalar</button>
+          <button class="btn-type" onclick="loadType('opuesta', this)">9. Opuesta (-A)</button>
+          <button class="btn-type" onclick="loadType('traspuesta', this)">10. Traspuesta (Aᵀ)</button>
+          <button class="btn-type" onclick="loadType('triang_sup', this)">11. Triang. Superior</button>
+          <button class="btn-type" onclick="loadType('triang_inf', this)">12. Triang. Inferior</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const matrixTypes = {
+      identidad: { name: "Matriz Identidad (I₃)", desc: "Matriz cuadrada donde todos los elementos de la diagonal principal son 1 y el resto son 0. Es el elemento neutro del producto.", data: [[1,0,0],[0,1,0],[0,0,1]] },
+      cuadrada: { name: "Matriz Cuadrada (3×3)", desc: "Tiene el mismo número de filas que de columnas (m = n). Posee diagonal principal y secundaria.", data: [[4,7,2],[1,5,8],[6,3,9]] },
+      rectangular: { name: "Matriz Rectangular (2×4)", desc: "El número de filas difiere del número de columnas (m ≠ n). Ideal para tablas de datos o telemetría.", data: [[12,18,21,25],[15,17,20,23]] },
+      fila: { name: "Vector Fila (1×4)", desc: "Matriz de dimensión 1 × n. Consta de una sola fila de elementos (datos secuenciales).", data: [[8,14,19,23]] },
+      columna: { name: "Vector Columna (4×1)", desc: "Matriz de dimensión m × 1. Consta de una sola columna de valores (estado de un sistema).", data: [[12],[-5],[8],[21]] },
+      nula: { name: "Matriz Nula (0₃ₓ₃)", desc: "Todos sus elementos aᵢⱼ son cero. Es el elemento neutro de la suma matricial.", data: [[0,0,0],[0,0,0],[0,0,0]] },
+      diagonal: { name: "Matriz Diagonal", desc: "Matriz cuadrada donde todos los elementos fuera de la diagonal principal son estrictamente cero.", data: [[3,0,0],[0,7,0],[0,0,4]] },
+      escalar: { name: "Matriz Escalar", desc: "Matriz diagonal en la que todos los elementos de la diagonal principal son iguales entre sí (k ≠ 0).", data: [[5,0,0],[0,5,0],[0,0,5]] },
+      opuesta: { name: "Matriz Opuesta (-A)", desc: "Se obtiene cambiando el signo aritmético de cada uno de los elementos de la matriz original A.", data: [[-5,-2,-8],[-1,-9,-4],[-3,-7,-6]] },
+      traspuesta: { name: "Matriz Traspuesta (Aᵀ)", desc: "Se obtiene intercambiando ordenadamente las filas por las columnas (aᵀᵢⱼ = aⱼᵢ).", data: [[1,4,7],[2,5,8],[3,6,9]] },
+      triang_sup: { name: "Matriz Triangular Superior", desc: "Matriz cuadrada donde todos los elementos por debajo de la diagonal principal son cero.", data: [[2,4,6],[0,5,7],[0,0,3]] },
+      triang_inf: { name: "Matriz Triangular Inferior", desc: "Matriz cuadrada donde todos los elementos por encima de la diagonal principal son cero.", data: [[2,0,0],[4,5,0],[6,7,3]] }
+    };
+
+    function loadType(key, btnElement) {
+      if (btnElement) {
+        document.querySelectorAll('.btn-type').forEach(b => b.classList.remove('active'));
+        btnElement.classList.add('active');
+      }
+
+      const item = matrixTypes[key];
+      document.getElementById('typeBadge').textContent = item.name;
+      document.getElementById('typeDesc').textContent = item.desc;
+
+      const grid = document.getElementById('matrixGrid');
+      grid.innerHTML = '';
+      
+      const cols = item.data[0].length;
+      grid.style.gridTemplateColumns = `repeat(${cols}, 50px)`;
+
+      item.data.forEach((row, i) => {
+        row.forEach((val, j) => {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          
+          // Resaltar la diagonal principal (excepto en matriz nula)
+          if (i === j && val !== 0 && key !== 'nula') cell.classList.add('cell-diag');
+          
+          // Opacar los ceros
+          if (val === 0) cell.classList.add('cell-zero');
+          
+          cell.textContent = val;
+          grid.appendChild(cell);
+        });
+      });
+    }
+
+    // Inicializar al cargar la página
+    window.onload = () => {
+      loadType('identidad', document.querySelector('.btn-type'));
+    };
+  </script>
+</body>
+</html>
