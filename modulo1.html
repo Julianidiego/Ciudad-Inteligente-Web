@@ -6,12 +6,12 @@
   <title>Módulo 1: Tipos de Matrices | Smart City TP2</title>
   <style>
     :root {
-      --accent: #38BDF8;
-      --accent-hover: #0284c7;
-      --card-bg: rgba(15, 23, 42, 0.85);
-      --card-border: rgba(255, 255, 255, 0.1);
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
+      --accent: var(--stone);
+      --accent-hover: var(--stone);
+      --card-bg: var(--ink);
+      --card-border: var(--ink);
+      --text-main: var(--stone);
+      --text-muted: var(--stone);
     }
 
     * { box-sizing: border-box; }
@@ -21,9 +21,8 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       min-height: 100vh;
       /* Fondo de ciudad nocturna con overlay para mejorar la lectura */
-      background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
-                  url('./assets/ciudad2.avif') center/cover fixed;
-      color: var(--text-main);
+      background: var(--paper);
+      color: var(--ink);
       padding: 40px 20px;
       display: flex;
       flex-direction: column;
@@ -44,35 +43,35 @@
       display: inline-block;
       padding: 10px 20px;
       border: 1px solid var(--card-border);
-      border-radius: 6px;
-      color: var(--text-main);
+      border-radius: 0;
+      color: var(--ink);
       text-decoration: none;
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
+      background: var(--stone);
+
+
       font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
     .back-button:hover {
-      background: var(--text-main);
-      color: #0f172a;
+      background: var(--stone);
+      color: var(--ink);
     }
 
     /* Encabezado */
     header {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
+      background: var(--stone);
+
       border: 1px solid var(--card-border);
       padding: 25px 35px;
-      border-radius: 12px;
+      border-radius: 0;
       margin-bottom: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
     }
     header h1 {
       margin: 0 0 8px 0;
       font-size: 2rem;
-      color: var(--text-main);
+      color: var(--ink);
       font-weight: 400;
     }
     header p {
@@ -92,19 +91,18 @@
       .grid-layout { grid-template-columns: 1fr; }
     }
 
-    /* Tarjetas Glassmorphism */
     .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
+      background: var(--stone);
+
       border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border-radius: 0;
       padding: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
     }
     .card h2 {
       margin-top: 0;
       font-size: 1.3rem;
-      color: var(--text-main);
+      color: var(--ink);
       border-bottom: 1px solid var(--card-border);
       padding-bottom: 12px;
       margin-bottom: 20px;
@@ -130,10 +128,10 @@
       position: absolute;
       top: 0; bottom: 0;
       width: 10px;
-      border: 3px solid var(--accent);
+      border: 1px solid var(--accent);
     }
-    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 8px 0 0 8px; }
-    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0 8px 8px 0; }
+    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 0; }
+    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0; }
 
     .matrix-grid {
       display: grid;
@@ -145,26 +143,26 @@
     .cell {
       width: 50px;
       height: 46px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 6px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 600;
       font-size: 1rem;
-      color: var(--text-main);
-      transition: all 0.3s ease;
+      color: var(--ink);
+
     }
     .cell-diag {
-      background: rgba(56, 189, 248, 0.15);
+      background: var(--paper);
       border-color: var(--accent);
       color: var(--accent);
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+      text-: 0 0 8px var(--ink);
     }
     .cell-zero {
-      color: var(--text-muted);
-      background: rgba(0, 0, 0, 0.2);
+      color: var(--ink);
+      background: var(--paper);
     }
 
     /* Botones de selección */
@@ -174,45 +172,45 @@
       gap: 12px;
     }
     .btn-type {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--paper);
       border: 1px solid var(--card-border);
-      color: var(--text-muted);
+      color: var(--ink);
       padding: 12px;
-      border-radius: 8px;
+      border-radius: 0;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+
       text-align: center;
     }
     .btn-type:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text-main);
+      background: var(--paper);
+      color: var(--ink);
       border-color: var(--text-muted);
     }
     .btn-type.active {
-      background: rgba(56, 189, 248, 0.15);
+      background: var(--paper);
       color: var(--accent);
       border-color: var(--accent);
-      box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.2);
+
     }
 
     /* Caja de información */
     .info-box {
-      background: rgba(0, 0, 0, 0.3);
-      border-left: 4px solid var(--accent);
+      background: var(--paper);
+      border-left: 1px solid var(--accent);
       padding: 15px 20px;
-      border-radius: 0 8px 8px 0;
+      border-radius: 0;
       font-size: 0.95rem;
       line-height: 1.6;
-      color: var(--text-muted);
+      color: var(--ink);
     }
     .badge {
       display: inline-block;
       background: var(--accent);
-      color: #0f172a;
+      color: var(--ink);
       padding: 4px 10px;
-      border-radius: 4px;
+      border-radius: 0;
       font-size: 0.8rem;
       font-weight: bold;
       margin-bottom: 8px;
@@ -220,6 +218,7 @@
       letter-spacing: 0.05em;
     }
   </style>
+  <link rel="stylesheet" href="./editorial.css">
 </head>
 <body>
 
@@ -234,12 +233,12 @@
     </header>
 
     <div class="grid-layout">
-      
+
       <!-- Panel de Visualización -->
       <div class="card">
         <h2>Visualizador Estructural</h2>
-        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom: 20px;">Selecciona una clasificación en el panel derecho para generar la grilla interactiva.</p>
-        
+        <p style="font-size: 0.9rem; color: var(--ink); margin-bottom: 20px;">Selecciona una clasificación en el panel derecho para generar la grilla interactiva.</p>
+
         <div class="matrix-container">
           <div class="matrix-wrapper">
             <div id="matrixGrid" class="matrix-grid"></div>
@@ -259,11 +258,11 @@
           <button class="btn-type active" onclick="loadType('identidad', this)">1. Identidad (I₃)</button>
           <button class="btn-type" onclick="loadType('cuadrada', this)">2. Cuadrada (3×3)</button>
           <button class="btn-type" onclick="loadType('rectangular', this)">3. Rectangular (2×4)</button>
-          
+
           <!-- CORRECCIÓN LÓGICA: Se invirtieron las claves 'columna' y 'fila' para coincidir con la visualización real -->
           <button class="btn-type" onclick="loadType('columna', this)">4. Vector Columna (4×1)</button>
           <button class="btn-type" onclick="loadType('fila', this)">5. Vector Fila (1×4)</button>
-          
+
           <button class="btn-type" onclick="loadType('nula', this)">6. Nula (0₃ₓ₃)</button>
           <button class="btn-type" onclick="loadType('diagonal', this)">7. Diagonal</button>
           <button class="btn-type" onclick="loadType('escalar', this)">8. Escalar</button>
@@ -305,7 +304,7 @@
 
       const grid = document.getElementById('matrixGrid');
       grid.innerHTML = '';
-      
+
       const cols = item.data[0].length;
       grid.style.gridTemplateColumns = `repeat(${cols}, 50px)`;
 
@@ -313,13 +312,13 @@
         row.forEach((val, j) => {
           const cell = document.createElement('div');
           cell.className = 'cell';
-          
+
           // Resaltar la diagonal principal (excepto en matriz nula)
           if (i === j && val !== 0 && key !== 'nula') cell.classList.add('cell-diag');
-          
+
           // Opacar los ceros
           if (val === 0) cell.classList.add('cell-zero');
-          
+
           cell.textContent = val;
           grid.appendChild(cell);
         });
