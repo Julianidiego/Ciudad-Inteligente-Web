@@ -7,16 +7,16 @@
   <style>
     /* Estilos base consistentes con el sitio */
     :root {
-      --accent: #38BDF8;
-      --card-bg: rgba(15, 23, 42, 0.85);
-      --card-border: rgba(255, 255, 255, 0.1);
-      --text-main: #F8FAFC;
+      --accent: var(--stone);
+      --card-bg: var(--ink);
+      --card-border: var(--ink);
+      --text-main: var(--stone);
     }
 
     body {
       margin: 0;
       overflow: hidden; /* El canvas ocupará todo el fondo */
-      background-color: #000;
+      background-color: var(--stone);
     }
 
     /* Navegación superior superpuesta */
@@ -26,26 +26,26 @@
       left: 20px;
       z-index: 100;
     }
-    
+
     .back-button {
       display: inline-block;
       padding: 10px 20px;
       border: 1px solid var(--card-border);
-      border-radius: 6px;
-      color: var(--text-main);
+      border-radius: 0;
+      color: var(--ink);
       text-decoration: none;
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
+      background: var(--stone);
+
+
       font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-    
+
     .back-button:hover {
-      background: var(--text-main);
-      color: #0f172a;
+      background: var(--stone);
+      color: var(--ink);
     }
 
     /* Encabezado del Módulo superpuesto */
@@ -54,11 +54,11 @@
       top: 20px;
       right: 20px;
       z-index: 100;
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
+      background: var(--stone);
+
       border: 1px solid var(--card-border);
       padding: 15px 25px;
-      border-radius: 12px;
+      border-radius: 0;
       text-align: right;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       pointer-events: none; /* Permite hacer clic a través del fondo */
@@ -67,7 +67,7 @@
     .module-header h1 {
       margin: 0 0 5px 0;
       font-size: 1.5rem;
-      color: var(--text-main);
+      color: var(--ink);
       font-weight: 400;
     }
 
@@ -82,8 +82,9 @@
     .telemetry-panel--left { margin-top: 50px; }
     .telemetry-panel--right { margin-top: 50px; }
   </style>
+  <link rel="stylesheet" href="./editorial.css">
 </head>
-<body>
+<body class="editorial-drone-page">
 
   <!-- Navegación y Encabezado del Sitio -->
   <div class="top-nav">
@@ -125,9 +126,9 @@
   <div id="drone" class="drone" aria-hidden="true">
     <svg viewBox="0 0 96 64" role="presentation">
       <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M48 30 30 20 18 28l10 8 20-6 20 6 10-8-12-8-18 10Z" fill="currentColor" opacity=".16"/>
+        <path d="M48 30 30 20 18 28l10 8 20-6 20 6 10-8-12-8-18 10Z" fill="currentColor"/>
         <path d="m48 30-20 6m20-6 20 6M30 20l-8-7m44 7 8-7M28 36l-4 12m44-12 4 12"/>
-        <path d="M35 42h26l-5 12H40l-5-12Z" fill="currentColor" opacity=".26"/>
+        <path d="M35 42h26l-5 12H40l-5-12Z" fill="currentColor"/>
         <path d="M40 54h16M18 13h8m44 0h8M20 49h8m40 0h8"/>
         <circle cx="48" cy="33" r="3" fill="currentColor"/>
       </g>

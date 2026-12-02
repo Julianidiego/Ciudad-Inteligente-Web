@@ -6,16 +6,16 @@
   <title>Módulo 5: Python y Termómetros Ambientales | Smart City TP2</title>
   <style>
     :root {
-      --accent: #38BDF8;
-      --accent-hover: #0284c7;
-      --card-bg: rgba(15, 23, 42, 0.85);
-      --card-border: rgba(255, 255, 255, 0.1);
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
-      --colab-orange: #F97316;
-      --code-bg: #090D16;
-      --success: #10B981;
-      --danger: #EF4444;
+      --accent: var(--stone);
+      --accent-hover: var(--stone);
+      --card-bg: var(--ink);
+      --card-border: var(--ink);
+      --text-main: var(--stone);
+      --text-muted: var(--stone);
+      --colab-orange: var(--stone);
+      --code-bg: var(--stone);
+      --success: var(--stone);
+      --danger: var(--stone);
     }
 
     * { box-sizing: border-box; }
@@ -24,9 +24,8 @@
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       min-height: 100vh;
-      background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
-                  url('./assets/ciudad2.avif') center/cover fixed;
-      color: var(--text-main);
+      background: var(--paper);
+      color: var(--ink);
       padding: 40px 20px;
       display: flex;
       flex-direction: column;
@@ -41,71 +40,70 @@
       display: inline-block;
       padding: 10px 20px;
       border: 1px solid var(--card-border);
-      border-radius: 6px;
-      color: var(--text-main);
+      border-radius: 0;
+      color: var(--ink);
       text-decoration: none;
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
+      background: var(--stone);
+
+
       font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    .back-button:hover { background: var(--text-main); color: #0f172a; }
+    .back-button:hover { background: var(--stone); color: var(--ink); }
 
     /* Encabezado del Módulo */
     header {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
+      background: var(--stone);
+
       border: 1px solid var(--card-border);
       padding: 25px 35px;
-      border-radius: 12px;
+      border-radius: 0;
       margin-bottom: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
     }
-    header h1 { margin: 0 0 8px 0; font-size: 2rem; color: var(--text-main); font-weight: 400; }
+    header h1 { margin: 0 0 8px 0; font-size: 2rem; color: var(--ink); font-weight: 400; }
     header p { margin: 0; font-size: 1rem; color: var(--accent); letter-spacing: 0.05em; }
 
     /* Layout principal de dos columnas */
     .grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
     @media (max-width: 950px) { .grid-layout { grid-template-columns: 1fr; } }
 
-    /* Tarjetas Glassmorphism */
     .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
+      background: var(--stone);
+
       border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border-radius: 0;
       padding: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
       margin-bottom: 25px;
     }
     .card h2 {
-      margin-top: 0; font-size: 1.3rem; color: var(--text-main);
+      margin-top: 0; font-size: 1.3rem; color: var(--ink);
       border-bottom: 1px solid var(--card-border); padding-bottom: 12px; margin-bottom: 20px;
       font-weight: 500;
     }
 
     /* Editor de código / Google Colab */
     .colab-editor {
-      background: var(--code-bg);
-      border-radius: 10px;
+      background: var(--stone);
+      border-radius: 0;
       overflow: hidden;
       border: 1px solid var(--card-border);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+
     }
     .colab-header {
-      background: #1E293B;
+      background: var(--paper);
       padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
       gap: 10px;
     }
     .colab-title {
-      color: #F8FAFC;
+      color: var(--ink);
       font-family: monospace;
       font-size: 0.85rem;
       display: flex;
@@ -113,10 +111,10 @@
       gap: 8px;
     }
     .colab-badge {
-      background: var(--colab-orange);
-      color: white;
+      background: var(--stone);
+      color: var(--ink);
       padding: 2px 6px;
-      border-radius: 4px;
+      border-radius: 0;
       font-weight: bold;
       font-size: 0.75rem;
     }
@@ -124,42 +122,42 @@
     .btn-group-colab { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-colab {
       background: var(--accent);
-      color: #0f172a;
+      color: var(--ink);
       border: none;
       padding: 7px 14px;
-      border-radius: 6px;
+      border-radius: 0;
       font-weight: 600;
       font-size: 0.8rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+
     }
-    .btn-colab:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-colab:hover {  transform: translateY(-1px); }
 
     .code-body {
       padding: 15px 0;
       font-family: 'Fira Code', Consolas, Monaco, monospace;
       font-size: 0.88rem;
       line-height: 1.6;
-      background: #0b1325;
+      background: var(--paper);
     }
-    .code-line { display: flex; padding: 2px 16px; transition: background 0.2s; }
-    .code-line.active-line { background: rgba(249, 115, 22, 0.25); border-left: 4px solid var(--colab-orange); }
-    .line-num { width: 30px; color: #475569; text-align: right; padding-right: 15px; user-select: none; }
-    .line-text { color: #E2E8F0; white-space: pre; }
-    .kw { color: #F472B6; font-weight: bold; }
-    .fn { color: #38BDF8; }
-    .num { color: #FACC15; }
-    .cm { color: #64748B; font-style: italic; }
-    .var { color: #E2E8F0; }
+    .code-line { display: flex; padding: 2px 16px;  }
+    .code-line.active-line { background: var(--paper); border-left: 1px solid var(--colab-orange); }
+    .line-num { width: 30px; color: var(--ink); text-align: right; padding-right: 15px; user-select: none; }
+    .line-text { color: var(--ink); white-space: pre; }
+    .kw { color: var(--ink); font-weight: bold; }
+    .fn { color: var(--ink); }
+    .num { color: var(--ink); }
+    .cm { color: var(--ink); font-style: italic; }
+    .var { color: var(--ink); }
 
     /* Salida de Terminal */
     .terminal-out {
-      background: #05080f;
-      border-top: 1px solid #334155;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
       padding: 12px 16px;
       font-family: monospace;
       font-size: 0.85rem;
-      color: #4ADE80;
+      color: var(--ink);
       min-height: 95px;
       max-height: 140px;
       overflow-y: auto;
@@ -171,8 +169,8 @@
       justify-content: space-around;
       align-items: flex-end;
       padding: 25px 10px 15px 10px;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 10px;
+      background: var(--paper);
+      border-radius: 0;
       border: 1px solid var(--card-border);
       min-height: 230px;
     }
@@ -181,9 +179,9 @@
       position: relative;
       width: 22px;
       height: 120px;
-      background: rgba(255,255,255,0.08);
-      border: 2.5px solid var(--text-muted);
-      border-radius: 12px 12px 0 0;
+      background: var(--paper);
+      border: 1px solid var(--text-muted);
+      border-radius: 0;
       overflow: hidden;
       display: flex;
       align-items: flex-end;
@@ -191,32 +189,32 @@
     .thermo-mercury {
       width: 100%;
       height: 0%;
-      background: linear-gradient(0deg, #3B82F6, #EF4444);
-      transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: var(--paper);
+
     }
     .thermo-bulb {
       width: 32px;
       height: 32px;
-      background: #3B82F6;
-      border: 2.5px solid var(--text-muted);
-      border-radius: 50%;
+      background: var(--paper);
+      border: 1px solid var(--text-muted);
+      border-radius: 0;
       margin-top: -12px;
       z-index: 2;
-      transition: all 0.4s ease;
+
     }
     .thermo-val {
       font-size: 0.85rem;
       font-weight: bold;
-      color: #EF4444;
-      background: rgba(15, 23, 42, 0.9);
+      color: var(--ink);
+      background: var(--paper);
       padding: 3px 8px;
-      border-radius: 12px;
+      border-radius: 0;
       border: 1px solid var(--card-border);
     }
     .active-thermo .thermo-bulb {
-      background: #EF4444 !important;
-      box-shadow: 0 0 15px rgba(239, 68, 68, 0.8);
-      border-color: #F8FAFC;
+      background: var(--paper);
+
+      border-color: var(--line);
     }
 
     /* Grilla de Matriz en RAM */
@@ -230,46 +228,47 @@
       position: absolute;
       top: 0; bottom: 0;
       width: 8px;
-      border: 3px solid var(--accent);
+      border: 1px solid var(--accent);
     }
-    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 6px 0 0 6px; }
-    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0 6px 6px 0; }
+    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 0; }
+    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0; }
 
     .matrix-grid { display: grid; grid-template-columns: repeat(3, 48px); gap: 6px; justify-content: center; }
     .cell {
       width: 48px; height: 38px;
-      background: rgba(255,255,255,0.05);
+      background: var(--paper);
       border: 1px solid var(--card-border);
-      border-radius: 4px;
+      border-radius: 0;
       display: flex; align-items: center; justify-content: center;
       font-weight: 600; font-size: 0.85rem;
-      color: var(--text-main);
-      transition: all 0.25s ease;
+      color: var(--ink);
+
     }
     .cell-active-row {
-      background: rgba(234, 179, 8, 0.3) !important;
-      border-color: #EAB308 !important;
-      color: #FEF08A !important;
+      background: var(--paper);
+      border-color: var(--line) !important;
+      color: var(--ink);
       font-weight: bold;
-      box-shadow: 0 0 10px rgba(234, 179, 8, 0.3);
+
     }
     .cell-done-row {
-      background: rgba(34, 197, 94, 0.2) !important;
-      border-color: #22C55E !important;
-      color: #86EFAC !important;
+      background: var(--paper);
+      border-color: var(--line) !important;
+      color: var(--ink);
     }
-    
+
     .info-box {
-      background: rgba(0, 0, 0, 0.3);
-      border-left: 4px solid var(--accent);
+      background: var(--paper);
+      border-left: 1px solid var(--accent);
       padding: 12px 16px;
-      border-radius: 0 8px 8px 0;
+      border-radius: 0;
       font-size: 0.9rem;
       line-height: 1.5;
-      color: var(--text-muted);
+      color: var(--ink);
     }
-    .info-box b { color: var(--text-main); }
+    .info-box b { color: var(--ink); }
   </style>
+  <link rel="stylesheet" href="./editorial.css">
 </head>
 <body>
 
@@ -284,11 +283,11 @@
     </header>
 
     <div class="grid-layout">
-      
+
       <!-- Panel 1: Editor Colab -->
       <div class="card">
         <h2>1. Entorno de Ejecución (Google Colab)</h2>
-        
+
         <div class="colab-editor">
           <div class="colab-header">
             <div class="colab-title">
@@ -297,8 +296,8 @@
             </div>
             <div class="btn-group-colab">
               <button class="btn-colab" onclick="runAllPython()">▶ Ejecutar</button>
-              <button class="btn-colab" style="background:var(--colab-orange); color:white;" onclick="stepPython()">⏭ Paso a Paso</button>
-              <button class="btn-colab" style="background:#475569; color:white;" onclick="resetPython()">🔄 Reiniciar</button>
+              <button class="btn-colab" style="background: var(--stone); color: var(--ink);" onclick="stepPython()">⏭ Paso a Paso</button>
+              <button class="btn-colab" style="background: var(--paper); color: var(--ink);" onclick="resetPython()">🔄 Reiniciar</button>
             </div>
           </div>
 
@@ -317,7 +316,7 @@
           </div>
 
           <div class="terminal-out">
-            <div style="color:var(--text-muted); font-size:0.75rem; margin-bottom:4px; text-transform:uppercase;">Salida de Consola (print):</div>
+            <div style="color: var(--ink); font-size: 0.75rem; margin-bottom: 4px; text-transform: uppercase;">Salida de Consola (print):</div>
             <div id="terminalText">> Pulsa "Ejecutar" o "Paso a Paso" para iniciar.</div>
           </div>
         </div>
@@ -326,39 +325,39 @@
       <!-- Panel 2: Termómetros y RAM -->
       <div class="card">
         <h2>2. Termómetros Ambientales y Memoria RAM</h2>
-        
+
         <div class="thermo-container">
           <div class="thermo-unit" id="thermoUnit0">
             <div class="thermo-val" id="thermoVal0">-- °C</div>
             <div class="thermo-tube"><div class="thermo-mercury" id="mercury0"></div></div>
             <div class="thermo-bulb"></div>
-            <div style="font-size:0.8rem; font-weight:bold; color:var(--text-muted);">Sensor 1</div>
+            <div style="font-size: 0.8rem; font-weight: bold; color: var(--ink);">Sensor 1</div>
           </div>
 
           <div class="thermo-unit" id="thermoUnit1">
             <div class="thermo-val" id="thermoVal1">-- °C</div>
             <div class="thermo-tube"><div class="thermo-mercury" id="mercury1"></div></div>
             <div class="thermo-bulb"></div>
-            <div style="font-size:0.8rem; font-weight:bold; color:var(--text-muted);">Sensor 2</div>
+            <div style="font-size: 0.8rem; font-weight: bold; color: var(--ink);">Sensor 2</div>
           </div>
 
           <div class="thermo-unit" id="thermoUnit2">
             <div class="thermo-val" id="thermoVal2">-- °C</div>
             <div class="thermo-tube"><div class="thermo-mercury" id="mercury2"></div></div>
             <div class="thermo-bulb"></div>
-            <div style="font-size:0.8rem; font-weight:bold; color:var(--text-muted);">Sensor 3</div>
+            <div style="font-size: 0.8rem; font-weight: bold; color: var(--ink);">Sensor 3</div>
           </div>
 
           <div class="thermo-unit" id="thermoUnit3">
             <div class="thermo-val" id="thermoVal3">-- °C</div>
             <div class="thermo-tube"><div class="thermo-mercury" id="mercury3"></div></div>
             <div class="thermo-bulb"></div>
-            <div style="font-size:0.8rem; font-weight:bold; color:var(--text-muted);">Sensor 4</div>
+            <div style="font-size: 0.8rem; font-weight: bold; color: var(--ink);">Sensor 4</div>
           </div>
         </div>
 
-        <div style="text-align:center; margin-top:20px;">
-          <h4 style="margin:0 0 10px 0; font-size:0.9rem; color:var(--text-muted);">Matriz <code>temperaturas</code> en Memoria RAM</h4>
+        <div style="text-align: center; margin-top: 20px;">
+          <h4 style="margin: 0 0 10px 0; font-size: 0.9rem; color: var(--ink);">Matriz <code>temperaturas</code> en Memoria RAM</h4>
           <div class="matrix-wrapper">
             <div id="matrixGrid" class="matrix-grid"></div>
           </div>

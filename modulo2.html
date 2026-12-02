@@ -6,13 +6,13 @@
   <title>Módulo 2: Suma, Resta y Calibración | Smart City TP2</title>
   <style>
     :root {
-      --accent: #38BDF8;
-      --accent-hover: #0284c7;
-      --card-bg: rgba(15, 23, 42, 0.85);
-      --card-border: rgba(255, 255, 255, 0.1);
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
-      --success: #22C55E;
+      --accent: var(--stone);
+      --accent-hover: var(--stone);
+      --card-bg: var(--ink);
+      --card-border: var(--ink);
+      --text-main: var(--stone);
+      --text-muted: var(--stone);
+      --success: var(--stone);
     }
 
     * { box-sizing: border-box; }
@@ -22,9 +22,8 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       min-height: 100vh;
       /* Fondo de ciudad nocturna con overlay coherente al sitio */
-      background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
-                  url('./assets/ciudad2.avif') center/cover fixed;
-      color: var(--text-main);
+      background: var(--paper);
+      color: var(--ink);
       padding: 40px 20px;
       display: flex;
       flex-direction: column;
@@ -45,35 +44,35 @@
       display: inline-block;
       padding: 10px 20px;
       border: 1px solid var(--card-border);
-      border-radius: 6px;
-      color: var(--text-main);
+      border-radius: 0;
+      color: var(--ink);
       text-decoration: none;
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
+      background: var(--stone);
+
+
       font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
     .back-button:hover {
-      background: var(--text-main);
-      color: #0f172a;
+      background: var(--stone);
+      color: var(--ink);
     }
 
     /* Encabezado */
     header {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
+      background: var(--stone);
+
       border: 1px solid var(--card-border);
       padding: 25px 35px;
-      border-radius: 12px;
+      border-radius: 0;
       margin-bottom: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
     }
     header h1 {
       margin: 0 0 8px 0;
       font-size: 2rem;
-      color: var(--text-main);
+      color: var(--ink);
       font-weight: 400;
     }
     header p {
@@ -83,20 +82,19 @@
       letter-spacing: 0.05em;
     }
 
-    /* Tarjetas Glassmorphism */
     .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
+      background: var(--stone);
+
       border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border-radius: 0;
       padding: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
       margin-bottom: 25px;
     }
     .card h2 {
       margin-top: 0;
       font-size: 1.3rem;
-      color: var(--text-main);
+      color: var(--ink);
       border-bottom: 1px solid var(--card-border);
       padding-bottom: 12px;
       margin-bottom: 20px;
@@ -113,27 +111,27 @@
     .btn-op {
       flex: 1;
       min-width: 180px;
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--paper);
       border: 1px solid var(--card-border);
-      color: var(--text-muted);
+      color: var(--ink);
       padding: 12px 15px;
-      border-radius: 8px;
+      border-radius: 0;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+
       text-align: center;
     }
     .btn-op:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text-main);
+      background: var(--paper);
+      color: var(--ink);
       border-color: var(--text-muted);
     }
     .btn-op.active {
-      background: rgba(56, 189, 248, 0.15);
+      background: var(--paper);
       color: var(--accent);
       border-color: var(--accent);
-      box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.2);
+
     }
 
     /* Flexbox de Matrices */
@@ -151,9 +149,9 @@
     .matrix-box h4 {
       margin: 0 0 10px 0;
       font-size: 0.9rem;
-      color: var(--text-muted);
+      color: var(--ink);
     }
-    
+
     .matrix-wrapper {
       position: relative;
       display: inline-block;
@@ -164,10 +162,10 @@
       position: absolute;
       top: 0; bottom: 0;
       width: 8px;
-      border: 3px solid var(--accent);
+      border: 1px solid var(--accent);
     }
-    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 6px 0 0 6px; }
-    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0 6px 6px 0; }
+    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 0; }
+    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0; }
 
     .matrix-grid {
       display: grid;
@@ -179,36 +177,36 @@
     .cell {
       width: 44px;
       height: 40px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 4px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 600;
       font-size: 0.85rem;
-      color: var(--text-main);
-      transition: all 0.2s ease;
+      color: var(--ink);
+
     }
-    
+
     .cell-result {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.3);
+      background: var(--paper);
+      border-color: var(--line);
       color: var(--accent);
       cursor: pointer;
     }
     .cell-result:hover {
-      background: rgba(56, 189, 248, 0.25);
+      background: var(--paper);
       border-color: var(--accent);
       transform: scale(1.05);
     }
 
     /* Celda activa seleccionada para auditoría */
     .cell-active {
-      background: rgba(234, 179, 8, 0.25) !important;
-      border-color: #EAB308 !important;
-      color: #FEF08A !important;
-      box-shadow: 0 0 10px rgba(234, 179, 8, 0.4);
+      background: var(--paper);
+      border-color: var(--line) !important;
+      color: var(--ink);
+
     }
 
     .op-symbol {
@@ -220,18 +218,19 @@
 
     /* Caja de auditoría e información */
     .info-box {
-      background: rgba(0, 0, 0, 0.3);
-      border-left: 4px solid var(--accent);
+      background: var(--paper);
+      border-left: 1px solid var(--accent);
       padding: 15px 20px;
-      border-radius: 0 8px 8px 0;
+      border-radius: 0;
       font-size: 0.95rem;
       line-height: 1.6;
-      color: var(--text-muted);
+      color: var(--ink);
     }
     .info-box b {
-      color: var(--text-main);
+      color: var(--ink);
     }
   </style>
+  <link rel="stylesheet" href="./editorial.css">
 </head>
 <body>
 
@@ -257,23 +256,23 @@
 
     <div class="card">
       <h2>2. Calculadora y Auditoría de Celdas (Matriz 5×4)</h2>
-      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom: 20px;">Haz clic en cualquier celda de la <b>Matriz Resultado R</b> para desplegar la auditoría componente a componente:</p>
-      
+      <p style="font-size: 0.9rem; color: var(--ink); margin-bottom: 20px;">Haz clic en cualquier celda de la <b>Matriz Resultado R</b> para desplegar la auditoría componente a componente:</p>
+
       <div class="matrix-flex">
         <div class="matrix-box">
           <h4>Matriz A (Sensor Principal 5×4)</h4>
           <div class="matrix-wrapper"><div id="gridA" class="matrix-grid"></div></div>
         </div>
-        
+
         <div id="opSymbol" class="op-symbol">+</div>
-        
+
         <div class="matrix-box" id="boxB">
           <h4 id="titleB">Matriz B (Sensor Propuesto 5×4)</h4>
           <div class="matrix-wrapper"><div id="gridB" class="matrix-grid"></div></div>
         </div>
-        
+
         <div class="op-symbol">=</div>
-        
+
         <div class="matrix-box">
           <h4>Matriz Resultado R</h4>
           <div class="matrix-wrapper"><div id="gridR" class="matrix-grid"></div></div>

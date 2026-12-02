@@ -6,16 +6,16 @@
   <title>Módulo 9: Rescate de la Base de Datos | Smart City TP2</title>
   <style>
     :root {
-      --accent: #38BDF8;
-      --accent-hover: #0284c7;
-      --danger: #EF4444;
-      --success: #22C55E;
-      --warning: #F59E0B;
-      --card-bg: rgba(15, 23, 42, 0.88);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
-      --code-bg: #090D16;
+      --accent: var(--stone);
+      --accent-hover: var(--stone);
+      --danger: var(--stone);
+      --success: var(--stone);
+      --warning: var(--stone);
+      --card-bg: var(--ink);
+      --card-border: var(--ink);
+      --text-main: var(--stone);
+      --text-muted: var(--stone);
+      --code-bg: var(--stone);
     }
 
     * { box-sizing: border-box; }
@@ -24,9 +24,8 @@
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       min-height: 100vh;
-      background: linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.92)), 
-                  url('./assets/ciudad2.avif') center/cover fixed;
-      color: var(--text-main);
+      background: var(--paper);
+      color: var(--ink);
       padding: 30px 20px;
       display: flex;
       flex-direction: column;
@@ -48,28 +47,28 @@
       display: inline-block;
       padding: 10px 20px;
       border: 1px solid var(--card-border);
-      border-radius: 6px;
-      color: var(--text-main);
+      border-radius: 0;
+      color: var(--ink);
       text-decoration: none;
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
+      background: var(--stone);
+
+
       font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    .back-button:hover { background: var(--text-main); color: #0f172a; }
+    .back-button:hover { background: var(--stone); color: var(--ink); }
 
     /* Barra del HUD */
     .hud-bar {
       display: flex;
       gap: 15px;
-      background: rgba(15, 23, 42, 0.9);
+      background: var(--paper);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border-radius: 0;
       padding: 15px 20px;
       margin-bottom: 25px;
-      backdrop-filter: blur(12px);
+
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
@@ -85,7 +84,7 @@
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-muted);
+      color: var(--ink);
     }
 
     .hud-val {
@@ -95,7 +94,7 @@
       color: var(--accent);
     }
 
-    .timer-critical { color: var(--danger) !important; animation: pulse 1s infinite alternate; }
+    .timer-critical { color: var(--ink);  }
 
     @keyframes pulse {
       0% { opacity: 1; transform: scale(1); }
@@ -106,8 +105,8 @@
     .timer-bar-container {
       width: 100%;
       height: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 3px;
+      background: var(--paper);
+      border-radius: 0;
       margin-top: 8px;
       overflow: hidden;
     }
@@ -115,43 +114,43 @@
     .timer-bar-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--warning), var(--danger));
-      transition: width 1s linear;
+      background: var(--paper);
+
     }
 
     /* Encabezado */
     header {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
+      background: var(--stone);
+
       border: 1px solid var(--card-border);
       padding: 25px 35px;
-      border-radius: 12px;
+      border-radius: 0;
       margin-bottom: 25px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      border-left: 4px solid var(--danger);
+
+      border-left: 1px solid var(--danger);
     }
 
-    header h1 { margin: 0 0 8px 0; font-size: 2rem; color: var(--text-main); font-weight: 400; }
-    header p { margin: 0; font-size: 0.95rem; color: var(--danger); letter-spacing: 0.05em; font-weight: 600; }
+    header h1 { margin: 0 0 8px 0; font-size: 2rem; color: var(--ink); font-weight: 400; }
+    header p { margin: 0; font-size: 0.95rem; color: var(--ink); letter-spacing: 0.05em; font-weight: 600; }
 
     /* Tarjeta Principal del Juego */
     .game-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
+      background: var(--stone);
+
       border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border-radius: 0;
       padding: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
       margin-bottom: 25px;
     }
 
     .phase-badge {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
+      background: var(--paper);
       color: var(--accent);
       border: 1px solid var(--accent);
       padding: 4px 12px;
-      border-radius: 20px;
+      border-radius: 0;
       font-size: 0.8rem;
       font-weight: bold;
       text-transform: uppercase;
@@ -161,12 +160,12 @@
     .story-text {
       font-size: 1.05rem;
       line-height: 1.6;
-      color: #E2E8F0;
+      color: var(--ink);
       margin-bottom: 20px;
-      background: rgba(0,0,0,0.3);
+      background: var(--paper);
       padding: 15px 20px;
-      border-radius: 8px;
-      border-left: 3px solid var(--accent);
+      border-radius: 0;
+      border-left: 1px solid var(--accent);
     }
 
     /* Caja de Despliegue de Matrices */
@@ -189,10 +188,10 @@
       position: absolute;
       top: 0; bottom: 0;
       width: 8px;
-      border: 3px solid var(--accent);
+      border: 1px solid var(--accent);
     }
-    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 6px 0 0 6px; }
-    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0 6px 6px 0; }
+    .matrix-wrapper::before { left: 0; border-right: none; border-radius: 0; }
+    .matrix-wrapper::after { right: 0; border-left: none; border-radius: 0; }
 
     .matrix-grid {
       display: grid;
@@ -203,15 +202,15 @@
     .cell {
       width: 48px;
       height: 42px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 4px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 600;
       font-size: 0.9rem;
-      color: var(--text-main);
+      color: var(--ink);
     }
 
     /* Botones de Opciones */
@@ -223,22 +222,22 @@
     }
 
     .option-btn {
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--paper);
       border: 1px solid var(--card-border);
-      color: var(--text-main);
+      color: var(--ink);
       padding: 18px 20px;
-      border-radius: 10px;
+      border-radius: 0;
       font-size: 0.95rem;
       cursor: pointer;
       text-align: left;
-      transition: all 0.25s ease;
+
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
     .option-btn:hover {
-      background: rgba(56, 189, 248, 0.12);
+      background: var(--paper);
       border-color: var(--accent);
       transform: translateY(-2px);
     }
@@ -249,20 +248,20 @@
     .feedback-box {
       margin-top: 20px;
       padding: 15px 20px;
-      border-radius: 8px;
+      border-radius: 0;
       display: none;
       font-size: 0.95rem;
       line-height: 1.5;
     }
-    .feedback-success { background: rgba(34, 197, 94, 0.15); border: 1px solid var(--success); color: #86EFAC; }
-    .feedback-error { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #FCA5A5; }
+    .feedback-success { background: var(--paper); border: 1px solid var(--success); color: var(--ink); }
+    .feedback-error { background: var(--paper); border: 1px solid var(--danger); color: var(--ink); }
 
     /* Modal de Fin de Juego */
     .end-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(15px);
+      background: var(--paper);
+
       display: none;
       place-items: center;
       z-index: 1000;
@@ -270,42 +269,43 @@
     }
 
     .end-card {
-      background: var(--card-bg);
+      background: var(--stone);
       border: 1px solid var(--card-border);
-      border-radius: 16px;
+      border-radius: 0;
       padding: 40px;
       max-width: 550px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+
     }
 
     .end-card h2 { font-size: 2.2rem; margin: 0 0 15px 0; }
-    .end-card p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 25px; }
+    .end-card p { font-size: 1.05rem; color: var(--ink); line-height: 1.6; margin-bottom: 25px; }
 
     .btn-restart {
       background: var(--accent);
-      color: #0f172a;
+      color: var(--ink);
       border: none;
       padding: 14px 30px;
-      border-radius: 8px;
+      border-radius: 0;
       font-weight: bold;
       font-size: 1rem;
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      transition: all 0.2s ease;
+
     }
-    .btn-restart:hover { background: var(--accent-hover); color: white; transform: scale(1.05); }
+    .btn-restart:hover { background: var(--accent-hover); color: var(--ink); }
 
     /* Animación de Sacudida por Error */
-    .shake { animation: shakeAnim 0.4s ease-in-out; }
+    .shake {  }
     @keyframes shakeAnim {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-8px); }
       40%, 80% { transform: translateX(8px); }
     }
   </style>
+  <link rel="stylesheet" href="./editorial.css">
 </head>
 <body>
 
@@ -340,8 +340,8 @@
 
     <div class="game-card">
       <span class="phase-badge" id="phaseBadge">Fase 1 de 5</span>
-      <h2 id="phaseTitle" style="margin-top:5px; color:var(--text-main);">Inversión de Matriz de Encriptación</h2>
-      
+      <h2 id="phaseTitle" style="margin-top: 5px; color: var(--ink);">Inversión de Matriz de Encriptación</h2>
+
       <div class="story-text" id="storyText">
         Un malware ha encriptado las tablas de la base de datos multiplicándolas por una matriz de transformación <b>E</b>. Para restaurar el acceso a los registros sin destruir el sistema, debes hallar la <b>matriz inversa E⁻¹</b> tal que E · E⁻¹ = I₂.
       </div>
@@ -361,18 +361,18 @@
   <!-- Modal de Fin de Juego -->
   <div class="end-modal" id="endModal">
     <div class="end-card">
-      <h2 id="endTitle" style="color:var(--success);">¡BASE DE DATOS RESTAURADA!</h2>
+      <h2 id="endTitle" style="color: var(--ink);">¡BASE DE DATOS RESTAURADA!</h2>
       <p id="endDesc">Has completado todos los protocolos de recuperación matricial a tiempo. El servidor central de la Smart City vuelve a operar de forma segura.</p>
-      <div style="font-size:1.4rem; font-weight:bold; color:var(--accent); margin-bottom:20px;" id="finalScoreVal">Puntaje Final: 10,000 PTS</div>
+      <div style="font-size: 1.4rem; font-weight: bold; color: var(--accent); margin-bottom: 20px;" id="finalScoreVal">Puntaje Final: 10,000 PTS</div>
       <button class="btn-restart" onclick="restartGame()">Volver a Jugar</button>
-      <div style="margin-top:15px;"><a href="hovers.html" style="color:var(--text-muted); text-decoration:underline;">Ir al menú de hovers</a></div>
+      <div style="margin-top: 15px;"><a href="hovers.html" style="color: var(--ink); text-decoration: underline;">Ir al menú de hovers</a></div>
     </div>
   </div>
 
   <script>
     // Sintetizador de Audio Nativo (Web Audio API)
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    
+
     function playBeep(freq, type, duration) {
       try {
         const osc = audioCtx.createOscillator();
@@ -511,10 +511,10 @@
       // Render de la Matriz
       const box = document.getElementById('matrixDisplayBox');
       box.innerHTML = '';
-      
+
       const mWrap = document.createElement('div');
       mWrap.style.textAlign = 'center';
-      
+
       const title = document.createElement('div');
       title.style.fontSize = '0.85rem';
       title.style.color = 'var(--text-muted)';
@@ -565,7 +565,7 @@
         soundSuccess();
         feedback.className = 'feedback-box feedback-success';
         feedback.innerHTML = `<b>¡CORRECTO!</b> ${opt.expl}`;
-        
+
         // Bloquear botones
         document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
 
@@ -581,7 +581,7 @@
         soundError();
         score = Math.max(0, score - 1500);
         lives--;
-        
+
         document.getElementById('scoreVal').textContent = `${score.toLocaleString()} PTS`;
         document.getElementById('livesVal').textContent = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives);
 
